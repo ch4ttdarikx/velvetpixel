@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astra Atelier — คอลเลคชั่นดวงดาวของฉัตรดาริกา</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#0a0000',
+                            card: '#140000',
+                            border: '#330000'
+                        },
+                        accent: {
+                            primary: '#ff1a1a',
+                            darkred: '#800000',
+                            orange: '#ff7300',
+                            white: '#ffffff'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-primary': '0 0 15px rgba(255, 26, 26, 0.4)',
+                        'glow-darkred': '0 0 20px rgba(128, 0, 0, 0.6)',
+                        'glow-orange': '0 0 15px rgba(255, 115, 0, 0.3)',
+                        'glow-white': '0 0 18px rgba(255, 255, 255, 0.25)',
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 15s linear infinite',
+                        'twinkle': 'twinkle 4s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.85', filter: 'drop-shadow(0 0 6px currentColor)' },
+                            '50%': { opacity: '0.35', filter: 'drop-shadow(0 0 2px currentColor)' },
+                        },
+                        twinkle: {
+                            '0%': { opacity: '0.25', transform: 'scale(0.85)' },
+                            '100%': { opacity: '1', transform: 'scale(1.2)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Mitr', sans-serif !important;
+            background-color: #0a0000;
+            color: #ffffff;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(128, 0, 0, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 26, 26, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 0%, rgba(255, 115, 0, 0.06) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+        .eng-heading {
+            font-family: 'Playfair Display', serif !important;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0000; }
+        ::-webkit-scrollbar-thumb { background: #330000; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff1a1a; }
+
+        .glass-card {
+            background: rgba(20, 0, 0, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 26, 26, 0.18);
+        }
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            transform: scale(0.95) translateY(20px);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #ff1a1a, #ff7300, #ff1a1a);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: gradientMove 6s linear infinite;
+        }
+        .text-shadow-glow {
+            text-shadow: 0 0 20px rgba(255, 26, 26, 0.5);
+        }
+        @keyframes gradientMove {
+            to { background-position: 200% center; }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-accent-primary selection:text-white">
+
+<div class="w-full overflow-x-hidden relative flex flex-col min-h-screen">
+
+    <!-- Background Stars & Celestial Accent -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <svg class="absolute inset-0 w-full h-full opacity-35" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="elegant-stars" x="0" y="0" width="150" height="150" patternUnits="userSpaceOnUse">
+                    <path d="M12 2L12.5 10L20 10.5L12.5 11L12 19L11.5 11L4 10.5L11.5 10Z" fill="#ff7300" opacity="0.35" transform="scale(0.55) translate(40, 40)"/>
+                    <circle cx="100" cy="30" r="1.2" fill="#ff1a1a" opacity="0.55"/>
+                    <path d="M12 2L13 9L20 10L13 11L12 18L11 11L4 10L11 9Z" fill="#fff" opacity="0.2" transform="scale(0.35) translate(320, 280)"/>
+                    <circle cx="20" cy="120" r="1.5" fill="#ff7300" opacity="0.25"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#elegant-stars)" />
+        </svg>
+        <svg class="absolute top-16 right-10 md:right-32 w-20 h-20 text-accent-darkred/45 animate-float-slow" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="absolute bottom-32 left-10 w-12 h-12 text-accent-primary/25 animate-pulse-glow" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z"/>
+        </svg>
+    </div>
+
+    <!-- Navigation Bar (เชื่อมกลับหน้าร้านหลัก index.html) -->
+    <nav class="sticky top-3 z-30 max-w-4xl mx-auto px-4 w-full">
+        <div class="glass-card rounded-full px-4 py-2.5 flex items-center justify-between gap-2 border border-accent-primary/30 shadow-glow-darkred text-xs md:text-sm">
+            <a href="index.html" class="eng-heading font-bold text-gradient text-base md:text-lg px-2 truncate">
+                Atelier Chatdarika
+            </a>
+            <div class="flex items-center gap-1.5 md:gap-3 text-accent-white/85 overflow-x-auto no-scrollbar">
+                <a href="index.html" class="hover:text-accent-primary transition-colors whitespace-nowrap px-2.5 py-1">หน้าร้านหลัก</a>
+                <a href="#catalog-section" class="hover:text-accent-orange transition-colors whitespace-nowrap px-2.5 py-1">เว็บพร้อมเอฟ</a>
+                <a href="#rules-section" class="bg-accent-primary/20 hover:bg-accent-primary text-white border border-accent-primary/50 px-3 py-1 rounded-full transition-all whitespace-nowrap">กติกา & ติดต่อ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main id="top" class="max-w-4xl mx-auto px-4 py-10 relative z-10 flex flex-col gap-10 w-full">
+
+        <!-- Hero Header (สไตล์เดียวกับเว็บร้านหลัก) -->
+        <header class="text-center space-y-4 relative flex flex-col items-center">
+            <div class="relative w-28 h-28 md:w-36 md:h-36 mb-1 group z-20">
+                <div class="absolute inset-0 bg-accent-primary/15 rounded-full blur-2xl group-hover:bg-accent-primary/25 transition-colors duration-700"></div>
+                <div class="absolute inset-0 border border-accent-white/50 rounded-full animate-spin-slow" style="border-top-color: transparent;"></div>
+                <div class="absolute inset-[-4px] border border-accent-primary/50 rounded-full animate-spin-slow" style="border-bottom-color: transparent; animation-direction: reverse;"></div>
+
+                <img
+                    id="astra-logo"
+                    src="https://i.postimg.cc/D0bhXXDj/IMG-5903.jpg"
+                    alt="Astra Atelier Logo"
+                    class="w-full h-full object-cover rounded-full border-2 border-accent-white/40 shadow-glow-white relative z-10 transition-transform duration-500 group-hover:scale-105"
+                >
+                <svg class="absolute -top-1 -right-2 w-7 h-7 text-accent-orange animate-twinkle z-20 drop-shadow-md" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L13.1 9.9L21 11L13.1 12.1L12 20L10.9 12.1L3 11L10.9 9.9L12 2Z"/>
+                </svg>
+            </div>
+
+            <div class="relative mt-1">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full scale-[1.2] h-px bg-gradient-to-r from-transparent via-accent-primary/40 to-transparent -z-10"></div>
+                <h1 id="display-astra-title" class="eng-heading text-4xl sm:text-5xl md:text-6xl font-bold text-gradient tracking-wider py-1 text-shadow-glow">
+                    Astra Atelier
+                </h1>
+            </div>
+
+            <div class="inline-flex items-center justify-center gap-3 bg-dark-card/90 backdrop-blur-md px-6 py-2.5 rounded-full border border-accent-primary/40 shadow-glow-primary relative z-10">
+                <svg class="w-4 h-4 text-accent-orange animate-pulse" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z"/></svg>
+                <p id="display-astra-subtitle" class="text-base md:text-lg text-accent-white tracking-wide">
+                    คอลเลคชั่นดวงดาวของฉัตรดาริกา
+                </p>
+                <svg class="w-4 h-4 text-accent-primary animate-pulse" style="animation-delay: 1s;" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z"/></svg>
+            </div>
+
+            <div class="mt-2 text-accent-white/85 text-[15px] max-w-2xl mx-auto leading-relaxed glass-card p-5 md:p-6 rounded-2xl relative">
+                <div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-accent-orange/60 rounded-tl-xl"></div>
+                <div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-accent-primary/60 rounded-br-xl"></div>
+                <p id="display-astra-bio" class="font-light leading-7">
+                    รวบรวมเว็บไซต์สำเร็จรูปพร้อมระบบหลังบ้าน คัดสรรและออกแบบให้เป็นเจ้าของได้ทันทีโดยไม่ต้องรอคิว ปล่อยเอฟแบบ Exclusive 1 เทมเพลต ต่อ 1 เจ้าของเท่านั้นค่ะ
+                </p>
+            </div>
+        </header>
+
+        <!-- Catalog Filter & Grid -->
+        <section id="catalog-section" class="space-y-6">
+            <div class="glass-card p-4 md:p-5 rounded-2xl border border-accent-primary/30 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2" id="filterTabs">
+                    <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium bg-accent-primary text-white shadow-glow-primary transition-all">ทั้งหมด</button>
+                    <button type="button" data-filter="available" class="filter-btn px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium bg-black/50 text-accent-white/75 hover:text-white border border-white/10 transition-all">พร้อมเอฟ</button>
+                    <button type="button" data-filter="reserved" class="filter-btn px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium bg-black/50 text-accent-white/75 hover:text-white border border-white/10 transition-all">ติดจอง</button>
+                    <button type="button" data-filter="adopted" class="filter-btn px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium bg-black/50 text-accent-white/75 hover:text-white border border-white/10 transition-all">มีเจ้าของแล้ว</button>
+                </div>
+                <input type="text" id="searchInput" placeholder="ค้นหารหัส (#AST-01) หรือชื่อธีม..." class="bg-black/60 border border-white/15 focus:border-accent-primary rounded-full px-4 py-2 text-xs md:text-sm text-white outline-none sm:w-60">
+            </div>
+
+            <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- Rules & Contact -->
+        <section id="rules-section" class="glass-card p-6 md:p-7 rounded-3xl border-t-2 border-t-accent-primary space-y-4">
+            <h2 class="text-xl md:text-2xl font-semibold text-white flex items-center gap-3">
+                <span class="w-1.5 h-6 bg-accent-primary rounded-full"></span>
+                กติกาการรับเอฟ & การส่งมอบระบบ
+            </h2>
+            <p id="display-astra-rules" class="text-sm text-accent-white/85 whitespace-pre-line leading-relaxed"></p>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+                <a id="astra-line-btn" href="https://line.me/ti/p/Kx_-mwhVam" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-accent-orange/20 hover:bg-accent-orange text-accent-orange hover:text-white border border-accent-orange/50 text-xs md:text-sm font-medium transition-all">
+                    ทักแชต LINE ส่งรหัสเอฟ →
+                </a>
+                <a href="index.html" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-accent-primary/20 border border-white/15 hover:border-accent-primary text-white text-xs md:text-sm transition-all">
+                    ← กลับหน้าหลัก Atelier Chatdarika
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-2 border-t border-accent-darkred/40 pt-8 pb-8 text-center relative z-10 w-full">
+            <div class="flex justify-center items-center gap-3 mb-2">
+                <svg class="w-4 h-4 text-accent-orange" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z"/></svg>
+                <span class="eng-heading text-xl text-gradient">Astra Atelier</span>
+                <svg class="w-4 h-4 text-accent-orange" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z"/></svg>
+            </div>
+            <p class="text-[13px] text-accent-white/50 font-light tracking-wide mt-2">© 2026 Atelier Chatdarika. All rights reserved.</p>
+            <p class="text-[11px] text-accent-primary/60 mt-1.5 italic eng-heading tracking-widest">
+                Elegance in Every Pixel
+                <button type="button" onclick="openAdminModal()" title="Admin Access" class="ml-1.5 opacity-30 hover:opacity-100 text-accent-white/70 hover:text-accent-primary transition-opacity align-middle">
+                    ✦
+                </button>
+            </p>
+        </footer>
+    </main>
+</div>
+
+<!-- Admin Login & Editor Modal -->
+<div id="admin-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 modal flex justify-center items-center p-3 sm:p-5" onclick="closeAdminModal(event)">
+    <div class="modal-content w-full max-w-2xl bg-dark-card border border-accent-primary/60 rounded-3xl overflow-hidden shadow-glow-primary relative max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+        <div class="bg-gradient-to-r from-accent-darkred/60 to-black p-5 border-b border-accent-primary/30 flex justify-between items-center shrink-0">
+            <h3 class="text-lg font-semibold text-white">✦ Admin — Astra Atelier</h3>
+            <button type="button" onclick="closeAdminModal()" class="text-white/70 hover:text-accent-primary text-xl">✕</button>
+        </div>
+
+        <div id="admin-login-view" class="p-6 md:p-8 space-y-4 overflow-y-auto">
+            <p class="text-xs text-accent-white/70 text-center">กรอกรหัสผ่านระบบหลังบ้านของ Astra Atelier</p>
+            <div class="max-w-sm mx-auto space-y-3">
+                <input type="password" id="admin-pass-input" placeholder="รหัสผ่าน (เริ่มต้น: astra1234)" onkeydown="if(event.key==='Enter') verifyAdmin()" class="w-full bg-black/70 border border-white/15 focus:border-accent-primary rounded-xl px-4 py-3 text-sm text-white outline-none">
+                <p id="admin-login-error" class="text-xs text-accent-primary hidden text-center">รหัสผ่านไม่ถูกต้องค่ะ</p>
+                <button type="button" onclick="verifyAdmin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-accent-primary to-accent-orange text-white font-medium text-sm shadow-glow-primary">เข้าสู่ระบบ</button>
+            </div>
+        </div>
+
+        <div id="admin-dashboard-view" class="hidden flex-1 overflow-y-auto p-5 md:p-6 space-y-5 text-xs md:text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-white/70 mb-1">ชื่อเว็บหลัก</label>
+                    <input type="text" id="edit-title" class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-white">
+                </div>
+                <div>
+                    <label class="block text-white/70 mb-1">คำโปรยภาษาไทย</label>
+                    <input type="text" id="edit-subtitle" class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-white">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-white/70 mb-1">ลิงก์แชตส่งเอฟ</label>
+                    <input type="text" id="edit-chat-url" class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-white">
+                </div>
+                <div>
+                    <label class="block text-white/70 mb-1">เปลี่ยนรหัสผ่านหลังบ้าน</label>
+                    <input type="text" id="edit-admin-pass" class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-white">
+                </div>
+            </div>
+            <div>
+                <label class="block text-white/70 mb-1">คำแนะนำคอลเลคชั่น</label>
+                <textarea id="edit-bio" rows="2" class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-white"></textarea>
+            </div>
+            <div>
+                <label class="block text-white/70 mb-1">กติกาการรับเอฟ</label>
+                <textarea id="edit-rules" rows="4" class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-white"></textarea>
+            </div>
+
+            <div class="border-t border-white/10 pt-4 space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="font-medium text-accent-orange">รายการเว็บปล่อยเอฟ (1 คนต่อ 1 เว็บ)</span>
+                    <button type="button" onclick="addTemplateCard()" class="px-3 py-1.5 rounded-xl bg-accent-orange text-white text-xs font-medium">+ เพิ่มการ์ด</button>
+                </div>
+                <div id="admin-items-list" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <div id="admin-save-bar" class="hidden p-4 bg-black/80 border-t border-white/10 flex justify-end gap-3 shrink-0">
+            <button type="button" onclick="saveAllAstraData()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-accent-primary to-accent-orange text-white text-sm font-medium shadow-glow-primary">บันทึกข้อมูลขึ้น Firebase</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-16 opacity-0 pointer-events-none z-[100] bg-dark-card border border-accent-primary/70 text-white px-5 py-2.5 rounded-full text-xs md:text-sm shadow-glow-primary transition-all duration-300 text-center max-w-[90vw]"></div>
+
+<script>
+    const FIREBASE_DB_URL = "https://astra-atelier-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const FIREBASE_NODE = "astra_atelier_data";
+
+    const DEFAULT_ASTRA_DATA = {
+        adminPassword: "astra1234",
+        siteTitle: "Astra Atelier",
+        siteSubtitle: "คอลเลคชั่นดวงดาวของฉัตรดาริกา",
+        siteBio: "รวบรวมเว็บไซต์สำเร็จรูปพร้อมระบบหลังบ้าน คัดสรรและออกแบบให้เป็นเจ้าของได้ทันทีโดยไม่ต้องรอคิว ปล่อยเอฟแบบ Exclusive 1 เทมเพลต ต่อ 1 เจ้าของเท่านั้นค่ะ",
+        chatUrl: "https://line.me/ti/p/Kx_-mwhVam",
+        rulesText: "• เว็บไซต์ทุกชิ้นปล่อยเอฟแบบ 1 คนต่อ 1 เว็บ (ขายขาด ไม่ปล่อยซ้ำ)\n• สิ่งที่ได้รับ: ลิงก์เว็บพร้อมใช้งาน + รหัสผ่านระบบหลังบ้าน\n• [กรอกเงื่อนไขการโอนเงิน / การจองคิวเพิ่มเติมของร้านได้ที่ระบบหลังบ้าน]",
+        templates: [
+            {
+                id: "ast_1",
+                code: "#AST-01",
+                category: "เว็บหน้ารวมลิงก์ / ป้ายบัญชี",
+                title: "[ใส่ชื่อธีมใบที่ 1 ที่นี่]",
+                status: "available",
+                price: "199 ฿",
+                imageUrl: "",
+                demoUrl: "",
+                description: "[เว้นไว้ใส่รายละเอียดจุดเด่นของเว็บใบนี้ผ่านหลังบ้าน]",
+                editableSpecs: "แก้ไขข้อความ รูปภาพ และลิงก์ได้เองผ่านระบบหลังบ้าน"
+            },
+            {
+                id: "ast_2",
+                code: "#AST-02",
+                category: "เว็บร้านค้า / แคตตาล็อก",
+                title: "[ใส่ชื่อธีมใบที่ 2 ที่นี่]",
+                status: "available",
+                price: "259 ฿",
+                imageUrl: "",
+                demoUrl: "",
+                description: "[เว้นไว้ใส่รายละเอียดจุดเด่นของเว็บใบนี้ผ่านหลังบ้าน]",
+                editableSpecs: "เพิ่ม/ลบรายการ ปรับราคา และเปลี่ยนช่องทางติดต่อได้เอง"
+            }
+        ]
+    };
+
+    let astraData = JSON.parse(JSON.stringify(DEFAULT_ASTRA_DATA));
+    let currentFilter = "all";
+
+    async function loadAstraFromFirebase() {
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/${FIREBASE_NODE}.json`, { cache: "no-store" });
+            const data = await res.json();
+            if (data && typeof data === "object") {
+                astraData = {
+                    ...DEFAULT_ASTRA_DATA,
+                    ...data,
+                    templates: Array.isArray(data.templates) ? data.templates : DEFAULT_ASTRA_DATA.templates
+                };
+            } else {
+                await saveAstraToFirebase(astraData, true);
+            }
+        } catch (err) {
+            console.error(err);
+        }
+        renderAstraSite();
+    }
+
+    async function saveAstraToFirebase(payload, silent = false) {
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/${FIREBASE_NODE}.json`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error("Save failed");
+            if (!silent) showToast("✦ บันทึกข้อมูลขึ้น Firebase เรียบร้อยแล้วค่ะ");
+        } catch (err) {
+            showToast("บันทึกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
+        }
+    }
+
+    function renderAstraSite() {
+        document.getElementById("display-astra-title").textContent = astraData.siteTitle || "Astra Atelier";
+        document.getElementById("display-astra-subtitle").textContent = astraData.siteSubtitle || "";
+        document.getElementById("display-astra-bio").textContent = astraData.siteBio || "";
+        document.getElementById("display-astra-rules").textContent = astraData.rulesText || "";
+        if (astraData.chatUrl) {
+            document.getElementById("astra-line-btn").href = astraData.chatUrl;
+        }
+        renderCatalogCards();
+    }
+
+    function renderCatalogCards() {
+        const grid = document.getElementById("catalogGrid");
+        const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+
+        const filtered = (astraData.templates || []).filter(item => {
+            const okStatus = currentFilter === "all" || item.status === currentFilter;
+            const okText = !keyword ||
+                (item.code && item.code.toLowerCase().includes(keyword)) ||
+                (item.title && item.title.toLowerCase().includes(keyword)) ||
+                (item.category && item.category.toLowerCase().includes(keyword));
+            return okStatus && okText;
+        });
+
+        if (!filtered.length) {
+            grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-accent-white/60 text-sm">ไม่พบรายการเว็บไซต์ในหมวดนี้ค่ะ</div>`;
+            return;
+        }
+
+        grid.innerHTML = filtered.map(item => {
+            const statusMap = {
+                available: { label: "พร้อมเอฟ", cls: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" },
+                reserved: { label: "ติดจอง", cls: "bg-amber-500/20 text-amber-300 border-amber-500/40" },
+                adopted: { label: "มีเจ้าของแล้ว", cls: "bg-rose-500/20 text-rose-300 border-rose-500/40" }
+            };
+            const st = statusMap[item.status] || statusMap.available;
+            const isAvail = item.status === "available";
+
+            const imgHtml = item.imageUrl
+                ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">`
+                : `<div class="w-full h-full flex flex-col items-center justify-center bg-black/60 text-accent-orange/60 text-xs tracking-widest eng-heading"><span>✦ ASTRA PREVIEW</span></div>`;
+
+            const demoHtml = item.demoUrl
+                ? `<a href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs text-center text-white transition-all">ดูตัวอย่าง ↗</a>`
+                : `<span class="py-2.5 px-3 rounded-xl bg-white/5 border border-white/10 text-xs text-center text-white/35 cursor-not-allowed">รออัปเดตลิงก์</span>`;
+
+            return `
+                <article class="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-accent-primary/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-video w-full overflow-hidden border-b border-white/10">
+                            ${imgHtml}
+                            <div class="absolute top-3 left-3 right-3 flex justify-between items-center gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-black/80 border border-accent-orange/60 text-accent-orange text-xs font-medium eng-heading">${escapeHtml(item.code || "#AST")}</span>
+                                <span class="px-3 py-1 rounded-full border text-xs font-medium backdrop-blur-sm ${st.cls}">${st.label}</span>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2.5">
+                            <p class="text-[11px] text-accent-orange uppercase tracking-wider">${escapeHtml(item.category || "Ready-to-Adopt")}</p>
+                            <h3 class="text-lg font-semibold text-white">${escapeHtml(item.title || "Untitled Template")}</h3>
+                            <p class="text-xs md:text-sm text-accent-white/75 whitespace-pre-line leading-relaxed">${escapeHtml(item.description || "")}</p>
+                            ${item.editableSpecs ? `<p class="text-xs text-accent-white/65 bg-black/45 p-2.5 rounded-xl border border-white/5"><span class="text-accent-primary">✦ หลังบ้าน:</span> ${escapeHtml(item.editableSpecs)}</p>` : ""}
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-3 border-t border-white/10 space-y-3">
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-xs text-accent-white/60">ราคาขายขาด (1 สิทธิ์)</span>
+                            <span class="text-2xl font-bold text-accent-orange">${escapeHtml(item.price || "-")}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            ${demoHtml}
+                            <button type="button" ${!isAvail ? "disabled" : ""} onclick="copyCode('${escapeAttr(item.code)}', '${escapeAttr(item.title)}', '${escapeAttr(item.price)}')" class="py-2.5 px-3 rounded-xl text-xs font-medium transition-all ${isAvail ? 'bg-gradient-to-r from-accent-primary to-accent-orange text-white shadow-glow-primary hover:opacity-95' : 'bg-white/5 text-white/40 cursor-not-allowed'}">
+                                ${isAvail ? "✦ คัดลอกรหัสเอฟ" : st.label}
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join("");
+    }
+
+    function copyCode(code, title, price) {
+        const text = `สนใจรับเอฟเว็บจาก Astra Atelier\nรหัส: ${code}\nชื่อธีม: ${title}\nราคา: ${price}`;
+        navigator.clipboard.writeText(text).then(() => {
+            showToast(`คัดลอกรหัส ${code} แล้ว กดวางส่งในแชตได้เลยค่ะ`);
+        });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach(b => {
+                b.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium bg-black/50 text-accent-white/75 hover:text-white border border-white/10 transition-all";
+            });
+            btn.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium bg-accent-primary text-white shadow-glow-primary transition-all";
+            currentFilter = btn.dataset.filter;
+            renderCatalogCards();
+        });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderCatalogCards);
+
+    // Admin Modal
+    function openAdminModal() {
+        document.getElementById("admin-pass-input").value = "";
+        document.getElementById("admin-login-error").classList.add("hidden");
+        document.getElementById("admin-login-view").classList.remove("hidden");
+        document.getElementById("admin-dashboard-view").classList.add("hidden");
+        document.getElementById("admin-save-bar").classList.add("hidden");
+        document.getElementById("admin-modal").classList.add("active");
+    }
+
+    function closeAdminModal(e) {
+        if (e && e.target !== document.getElementById("admin-modal")) return;
+        document.getElementById("admin-modal").classList.remove("active");
+    }
+
+    function verifyAdmin() {
+        const val = document.getElementById("admin-pass-input").value;
+        if (val === astraData.adminPassword) {
+            document.getElementById("admin-login-view").classList.add("hidden");
+            document.getElementById("admin-dashboard-view").classList.remove("hidden");
+            document.getElementById("admin-save-bar").classList.remove("hidden");
+            populateEditor();
+        } else {
+            document.getElementById("admin-login-error").classList.remove("hidden");
+        }
+    }
+
+    function populateEditor() {
+        document.getElementById("edit-title").value = astraData.siteTitle || "";
+        document.getElementById("edit-subtitle").value = astraData.siteSubtitle || "";
+        document.getElementById("edit-chat-url").value = astraData.chatUrl || "";
+        document.getElementById("edit-admin-pass").value = astraData.adminPassword || "astra1234";
+        document.getElementById("edit-bio").value = astraData.siteBio || "";
+        document.getElementById("edit-rules").value = astraData.rulesText || "";
+        renderAdminCards();
+    }
+
+    function renderAdminCards() {
+        const list = document.getElementById("admin-items-list");
+        list.innerHTML = (astraData.templates || []).map((item, idx) => `
+            <div class="admin-card-row bg-black/50 p-3.5 rounded-2xl border border-white/10 space-y-2.5">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-medium text-accent-orange">รายการที่ #${idx + 1}</span>
+                    <button type="button" onclick="removeTemplateCard(${idx})" class="text-xs text-rose-400">ลบ</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" class="f-code bg-black/70 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white" value="${escapeHtml(item.code)}" placeholder="#AST-01">
+                    <select class="f-status bg-black/70 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
+                        <option value="available" ${item.status === "available" ? "selected" : ""}>พร้อมเอฟ</option>
+                        <option value="reserved" ${item.status === "reserved" ? "selected" : ""}>ติดจอง</option>
+                        <option value="adopted" ${item.status === "adopted" ? "selected" : ""}>มีเจ้าของแล้ว</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" class="f-title bg-black/70 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white" value="${escapeHtml(item.title)}" placeholder="ชื่อธีม">
+                    <input type="text" class="f-price bg-black/70 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white" value="${escapeHtml(item.price)}" placeholder="199 ฿">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" class="f-img bg-black/70 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white" value="${escapeHtml(item.imageUrl)}" placeholder="ลิงก์รูปภาพ">
+                    <input type="text" class="f-demo bg-black/70 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white" value="${escapeHtml(item.demoUrl)}" placeholder="ลิงก์เว็บตัวอย่าง">
+                </div>
+                <textarea rows="2" class="f-desc w-full bg-black/70 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white" placeholder="รายละเอียด">${escapeHtml(item.description)}</textarea>
+            </div>
+        `).join("");
+    }
+
+    function syncEditorCards() {
+        const rows = document.querySelectorAll(".admin-card-row");
+        astraData.templates = Array.from(rows).map((r, i) => ({
+            id: astraData.templates[i]?.id || `ast_${Date.now()}_${i}`,
+            code: r.querySelector(".f-code").value.trim(),
+            status: r.querySelector(".f-status").value,
+            title: r.querySelector(".f-title").value.trim(),
+            price: r.querySelector(".f-price").value.trim(),
+            imageUrl: r.querySelector(".f-img").value.trim(),
+            demoUrl: r.querySelector(".f-demo").value.trim(),
+            description: r.querySelector(".f-desc").value.trim(),
+            category: astraData.templates[i]?.category || "Ready-to-Adopt",
+            editableSpecs: astraData.templates[i]?.editableSpecs || "แก้ไขผ่านระบบหลังบ้านได้เอง"
+        }));
+    }
+
+    function addTemplateCard() {
+        syncEditorCards();
+        const n = String((astraData.templates?.length || 0) + 1).padStart(2, "0");
+        astraData.templates.push({
+            id: `ast_${Date.now()}`,
+            code: `#AST-${n}`,
+            category: "Ready-to-Adopt",
+            title: "",
+            status: "available",
+            price: "199 ฿",
+            imageUrl: "",
+            demoUrl: "",
+            description: "",
+            editableSpecs: "แก้ไขผ่านระบบหลังบ้านได้เอง"
+        });
+        renderAdminCards();
+    }
+
+    function removeTemplateCard(idx) {
+        syncEditorCards();
+        astraData.templates.splice(idx, 1);
+        renderAdminCards();
+    }
+
+    async function saveAllAstraData() {
+        syncEditorCards();
+        astraData.siteTitle = document.getElementById("edit-title").value.trim() || "Astra Atelier";
+        astraData.siteSubtitle = document.getElementById("edit-subtitle").value.trim();
+        astraData.chatUrl = document.getElementById("edit-chat-url").value.trim();
+        astraData.adminPassword = document.getElementById("edit-admin-pass").value.trim() || "astra1234";
+        astraData.siteBio = document.getElementById("edit-bio").value.trim();
+        astraData.rulesText = document.getElementById("edit-rules").value;
+
+        await saveAstraToFirebase(astraData);
+        renderAstraSite();
+        document.getElementById("admin-modal").classList.remove("active");
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.remove("translate-y-16", "opacity-0");
+        setTimeout(() => el.classList.add("translate-y-16", "opacity-0"), 2800);
+    }
+
+    function escapeHtml(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(s) {
+        return String(s || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    loadAstraFromFirebase();
+</script>
+</body>
+</html>
